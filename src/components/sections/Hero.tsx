@@ -144,7 +144,7 @@ const Hero = () => {
             <h2
                 ref={subtitleRef}
                 className="absolute 
-                    top-[24%] right-[-4%] text-right
+                    top-[24%] right-[6%] text-right
                     md:top-[65%] md:right-[5%] md:left-auto md:bottom-auto md:translate-x-0 md:text-right md:w-auto
                     z-40 text-sm md:text-lg leading-relaxed
                     text-white/70 opacity-0"
