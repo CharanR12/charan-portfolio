@@ -25,7 +25,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
 export const DESIGNER_TEXT = "DESIGNER";
 
 export const SITE_CONFIG = {
-  title: "Creative Designer Portfolio",
-  description: "A stunning portfolio showcasing creative design work",
-  author: "Designer",
+  title: "Charan R | UI/UX Designer",
+  description: "Portfolio of Charan R, a UI/UX Designer specializing in scalable digital experiences and premium web design.",
+  url: "https://charanr.in",
+  author: "Charan R",
 };
