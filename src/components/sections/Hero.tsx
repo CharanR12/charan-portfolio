@@ -81,7 +81,7 @@ const Hero = () => {
     return (
         <section
             ref={containerRef}
-            className="relative w-full min-h-screen bg-black overflow-hidden 
+            className="relative w-full min-h-[100dvh] bg-black overflow-hidden 
                  flex items-center justify-center"
         >
             {/* Subtle gradient overlay */}
@@ -112,7 +112,7 @@ const Hero = () => {
 
             {/* Portfolio Image - Full Height - Perfectly Centered */}
             <div ref={imageRef} className="absolute inset-0 z-30 opacity-0 flex items-end justify-center pointer-events-none">
-                <div className="relative h-[100vh] w-auto flex items-end justify-center">
+                <div className="relative h-[100dvh] w-auto flex items-end justify-center">
                     <Image
                         src="/Color.png"
                         alt="Designer Portfolio"
@@ -140,24 +140,28 @@ const Hero = () => {
                 Charan
             </h1>
 
-            {/* Subtitle - Right */}
+            {/* Subtitle - Mobile: Centered Below Title, Desktop: Absolute Right */}
             <h2
                 ref={subtitleRef}
-                className="absolute top-[65%] right-[5%] z-40
-                   text-sm md:text-lg leading-relaxed
+                className="absolute 
+                    top-[24%] right-[-4%] text-right
+                    md:top-[65%] md:right-[5%] md:left-auto md:bottom-auto md:translate-x-0 md:text-right md:w-auto
+                    z-40 text-sm md:text-lg leading-relaxed
                     text-white/70 opacity-0"
 
             >
                 UI/UX Designer
             </h2>
 
-            {/* Description - Left */}
+            {/* Description - Mobile: Centered Below Subtitle, Desktop: Absolute Left */}
             <p
                 ref={descriptionRef}
-                className="absolute top-[65%] left-[5%] z-40
-                    max-w-[280px] md:max-w-[320px]
-                    text-sm md:text-lg leading-relaxed
-                    text-white/70 opacity-0"
+                className="absolute 
+                    bottom-[20%] left-1/2 -translate-x-1/2 text-center
+                    max-w-[90%] w-full
+                    md:top-[65%] md:left-[5%] md:bottom-auto md:translate-x-0 md:text-left md:max-w-[320px] md:w-auto
+                    z-40 text-sm md:text-lg leading-relaxed
+                    text-white/70 opacity-0 px-4 md:px-0"
             >
                 Designing scalable digital experiences for real-world enterprise applications.
             </p>
