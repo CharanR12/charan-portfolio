@@ -67,7 +67,14 @@ const vertex = /* glsl */ `
     gl_PointSize = uSize * (0.75 + aRand * 0.5) * (7.0 / -mv.z);
 
     // lift dark pixels so the portrait reads on black
-    vColor = col;
+    // gold duotone: everything maps onto ink → gold → cream by luminance
+    float lum = dot(col, vec3(0.3, 0.59, 0.11));
+    vec3 ink = vec3(0.16, 0.12, 0.06);
+    vec3 gold = vec3(0.91, 0.71, 0.28);
+    vec3 cream = vec3(1.0, 0.95, 0.83);
+    vec3 duo = mix(ink, gold, smoothstep(0.0, 0.55, lum));
+    duo = mix(duo, cream, smoothstep(0.6, 1.0, lum));
+    vColor = duo;
     vAlpha = uOpacity * flowFade * uDim;
   }
 `;
@@ -154,7 +161,7 @@ export default function Particles({ story, motion, read }: {
 
     {
       p.position.x = mobile ? 0 : s.shiftX * viewport.width * 0.24;
-      p.position.y = mobile ? 0.9 : 0;
+      p.position.y = mobile ? 0.15 : 0;
       // parallax tilt shows the portrait's depth relief
       p.rotation.y = state.pointer.x * 0.28 * (motion ? 1 : 0);
       p.rotation.x = -state.pointer.y * 0.12 * (motion ? 1 : 0);

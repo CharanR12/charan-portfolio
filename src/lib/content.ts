@@ -66,7 +66,7 @@ export const PROJECTS: Project[] = [
     year: "2026",
     outcome: "Outcome metric goes here",
     tags: ["Enterprise", "Design system", "Next.js"],
-    color: "#3b5bff",
+    color: "#e8b547",
     problem: "Describe the problem, who had it, and why it mattered.",
     process: [
       { stage: "Wireframe", text: "How you mapped the flows and structure." },
@@ -83,7 +83,7 @@ export const PROJECTS: Project[] = [
     year: "2025",
     outcome: "Outcome metric goes here",
     tags: ["Mobile", "Research", "Prototype"],
-    color: "#ff5b3b",
+    color: "#c9822e",
     problem: "Describe the problem, who had it, and why it mattered.",
     process: [
       { stage: "Wireframe", text: "How you mapped the flows and structure." },
@@ -100,7 +100,7 @@ export const PROJECTS: Project[] = [
     year: "2025",
     outcome: "Outcome metric goes here",
     tags: ["SaaS", "Supabase", "Clerk"],
-    color: "#1fbf8f",
+    color: "#f5d78e",
     problem: "Describe the problem, who had it, and why it mattered.",
     process: [
       { stage: "Wireframe", text: "How you mapped the flows and structure." },

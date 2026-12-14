@@ -45,12 +45,12 @@ export default function Work() {
   };
 
   return (
-    <section ref={root} id="work" data-stage="0" data-opacity="0" data-shift="1" className="relative bg-[#0b0b0b]">
+    <section ref={root} id="work" data-stage="0" data-opacity="0" data-shift="1" className="relative bg-ink">
       <div className="px-5 md:px-10 pt-32 pb-16 flex items-end justify-between">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/50 mb-4">(03) — Production</p>
-          <h2 className="font-serif text-white text-[16vw] md:text-[9vw] leading-[0.85] tracking-[-0.03em]">
-            Selected <span className="italic text-white/50">work</span>
+          <h2 className="font-serif text-white text-[16vw] md:text-[9vw] leading-[0.85] tracking-[0.01em]">
+            Selected <span className="text-gold">work</span>
           </h2>
         </div>
         <span className="font-mono text-xs text-white/50">({String(PROJECTS.length).padStart(2, "0")})</span>
@@ -69,7 +69,7 @@ export default function Work() {
             >
               <div className="flex items-baseline justify-between border-t border-white/15 pt-4 mb-4 text-white">
                 <span className="font-mono text-xs text-white/50">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="font-serif text-4xl md:text-6xl transition-all duration-500 group-hover:italic">{p.title}</h3>
+                <h3 className="font-serif text-4xl md:text-6xl transition-all duration-500 group-hover:text-gold">{p.title}</h3>
                 <span className="font-mono text-xs text-white/50">{p.year}</span>
               </div>
               <div className="work-art-wrap relative overflow-hidden rounded-xl h-[62vh] md:h-[68vh]" style={{ transformStyle: "preserve-3d" }}>

@@ -24,11 +24,11 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   const next = PROJECTS[(i + 1) % PROJECTS.length];
 
   return (
-    <main id="main" className="relative z-10 bg-[#0b0b0b] text-white">
+    <main id="main" className="relative z-10 bg-ink text-white">
       <ScrollTop />
       <header className="px-5 md:px-10 pt-36 pb-12">
         <Link href="/#work" className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/50 hover:text-white">← All work</Link>
-        <SplitReveal as="h1" immediate delay={0.4} className="mt-8 font-serif text-[18vw] md:text-[11vw] leading-[0.85] tracking-[-0.03em]">
+        <SplitReveal as="h1" immediate delay={0.4} className="mt-8 font-serif text-[18vw] md:text-[11vw] leading-[0.85] tracking-[0.01em]">
           {p.title}
         </SplitReveal>
         <dl className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/15 pt-6 text-sm">
@@ -74,12 +74,12 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
 
       <section className="px-5 md:px-10 pb-32 grid md:grid-cols-12 gap-8">
         <p className="md:col-span-3 font-mono text-[11px] uppercase tracking-[0.25em] text-white/50">04 — Result</p>
-        <SplitReveal className="md:col-span-8 font-serif italic text-4xl md:text-6xl leading-[1.05] text-[#ff9e5b]">{p.result}</SplitReveal>
+        <SplitReveal className="md:col-span-8 font-serif text-gold text-4xl md:text-6xl leading-[1.05] text-[var(--gold)]">{p.result}</SplitReveal>
       </section>
 
       <Link href={`/work/${next.slug}`} data-cursor="Next" className="group block border-t border-white/15 px-5 md:px-10 py-24">
         <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/50">Next project</p>
-        <p className="mt-4 font-serif text-[16vw] md:text-[10vw] leading-[0.85] tracking-[-0.03em] transition-all duration-700 group-hover:italic group-hover:translate-x-6">
+        <p className="mt-4 font-serif text-[16vw] md:text-[10vw] leading-[0.85] tracking-[0.01em] transition-all duration-700 group-hover:text-gold group-hover:translate-x-6">
           {next.title} →
         </p>
       </Link>

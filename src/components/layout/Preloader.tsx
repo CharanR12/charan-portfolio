@@ -53,10 +53,10 @@ export default function Preloader() {
       ref={root}
       role="status"
       aria-label="Loading"
-      className="fixed inset-0 z-[100] bg-black text-white flex items-center justify-center"
+      className="fixed inset-0 z-[100] bg-ink text-white flex items-center justify-center"
       style={{ clipPath: "inset(0 0 0% 0)" }}
     >
-      <div className="pl-num font-serif text-[28vw] md:text-[18vw] leading-none tabular-nums">{n}</div>
+      <div className="pl-num font-serif text-gold text-[28vw] md:text-[18vw] leading-none tabular-nums">{n}</div>
       <div className="pl-meta absolute bottom-8 left-6 right-6 flex justify-between font-mono text-xs uppercase tracking-widest text-white/50">
         <span>{step}…</span>
         <span>Charan R — Portfolio ©{new Date().getFullYear()}</span>

@@ -7,7 +7,7 @@ export default function Marquee() {
       <div className="marquee flex w-max gap-12 font-serif text-5xl md:text-7xl text-white/80" aria-label={`Tools: ${TOOLS.join(", ")}`}>
         {row.map((t, i) => (
           <span key={i} className="flex items-center gap-12" aria-hidden={i >= TOOLS.length}>
-            {t}<span className="text-[#ff9e5b] text-3xl">✦</span>
+            {t}<span className="text-[var(--gold)] text-3xl">✦</span>
           </span>
         ))}
       </div>

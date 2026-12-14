@@ -8,7 +8,7 @@ export interface Story {
   flow: Float32Array;  // 1 = particle streams during "ship"
 }
 
-const BLUE = "#6d8bff";
+const BLUE = "#d9c08a";
 
 function portrait(img: HTMLImageElement, count: number): Sampled {
   // crop to head + shoulders so the face carries the frame
@@ -134,13 +134,13 @@ function ship(count: number): { s: Sampled; flow: Float32Array } {
     if (caret) {
       pos[i * 3] = -1.6 + (Math.random() - 0.5) * 0.28;
       pos[i * 3 + 1] = (Math.random() - 0.5) * 2.6;
-      col.set([1, 0.95, 0.88], i * 3);
+      col.set([1, 1, 1], i * 3);
     } else {
       const lane = Math.floor(Math.random() * 18);
       pos[i * 3] = -1.4;
       pos[i * 3 + 1] = (lane / 17 - 0.5) * 2.4 + (Math.random() - 0.5) * 0.03;
       flow[i] = 1;
-      col.set([1, 0.62 + Math.random() * 0.2, 0.36], i * 3);
+      col.set([0.75, 0.6 + Math.random() * 0.2, 0.35], i * 3);
     }
     pos[i * 3 + 2] = (Math.random() - 0.5) * 0.2;
   }

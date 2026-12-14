@@ -8,7 +8,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
     <>
       <motion.div
         aria-hidden="true"
-        className="fixed inset-0 z-[90] bg-[#ece8e1] pointer-events-none"
+        className="fixed inset-0 z-[90] bg-gold pointer-events-none"
         initial={{ clipPath: "inset(0 0 0% 0)" }}
         animate={{ clipPath: "inset(0 0 100% 0)" }}
         transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1], delay: 0.05 }}

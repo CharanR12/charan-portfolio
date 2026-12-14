@@ -24,14 +24,14 @@ export default function Impact() {
   }, []);
   if (!SHOW_IMPACT) return null;
   return (
-    <section ref={root} data-stage="0" data-opacity="0" data-shift="1" className="bg-[#0b0b0b] px-5 md:px-10 py-32 border-t border-white/10">
+    <section ref={root} data-stage="0" data-opacity="0" data-shift="1" className="bg-ink px-5 md:px-10 py-32 border-t border-white/10">
       <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/50 mb-12">(04) — In numbers</p>
       <div className="grid md:grid-cols-3 gap-12">
         {IMPACT.map((m) => (
           <div key={m.label} className="border-t border-white/15 pt-6">
-            <div className="font-serif text-white text-[24vw] md:text-[10vw] leading-none tracking-[-0.03em]">
+            <div className="font-serif text-white text-[24vw] md:text-[10vw] leading-none tracking-[0.01em]">
               <span className="impact-num tabular-nums" data-value={m.value}>{m.value}</span>
-              <span className="text-[#ff9e5b]">{m.suffix}</span>
+              <span className="text-[var(--gold)]">{m.suffix}</span>
             </div>
             <p className="mt-3 text-white/60">{m.label}</p>
           </div>

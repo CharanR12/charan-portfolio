@@ -43,7 +43,7 @@ export default function Capabilities() {
             <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/50 mb-6">
               (02) — {c.index} / 03
             </p>
-            <SplitReveal as="h3" className="font-serif text-white text-[18vw] md:text-[10vw] leading-[0.85] tracking-[-0.03em]">
+            <SplitReveal as="h3" className="font-serif text-white text-[18vw] md:text-[10vw] leading-[0.85] tracking-[0.01em]">
               {c.title}
             </SplitReveal>
             <p className="mt-4 text-white/60 max-w-sm">{c.line}</p>

@@ -26,15 +26,15 @@ export default function About() {
   }, []);
 
   return (
-    <section ref={root} id="about" data-stage="0" data-opacity="0" data-shift="1" className="relative bg-[#ece8e1] text-[#111] px-5 md:px-10 py-32">
+    <section ref={root} id="about" data-nav="light" data-stage="0" data-opacity="0" data-shift="1" className="relative bg-gold text-ink px-5 md:px-10 py-32">
       <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-black/50 mb-12">(05) — The person</p>
       <div className="grid md:grid-cols-12 gap-10 items-end">
-        <div className="about-photo relative md:col-span-5 aspect-[4/5] overflow-hidden rounded-xl bg-[#d9d3c9]">
+        <div className="about-photo relative md:col-span-5 aspect-[4/5] overflow-hidden rounded-xl bg-ink/10">
           <Image src="/Color.png" alt="Portrait of Charan R" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-top" />
         </div>
         <div className="md:col-span-6 md:col-start-7">
-          <SplitReveal as="h2" className="font-serif text-[12vw] md:text-[6vw] leading-[0.9] tracking-[-0.02em]">
-            Between Figma and <span className="italic">production.</span>
+          <SplitReveal as="h2" className="font-serif text-[12vw] md:text-[6vw] leading-[0.9] tracking-[0.01em]">
+            Between Figma and <span className="text-white">production.</span>
           </SplitReveal>
           <p className="mt-8 text-lg leading-relaxed text-black/70 max-w-lg">{ABOUT.bio}</p>
           <p className="mt-4 text-black/50 max-w-lg">{ABOUT.personal}</p>

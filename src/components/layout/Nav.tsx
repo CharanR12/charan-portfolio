@@ -20,6 +20,18 @@ export default function Nav() {
   const overlay = useRef<HTMLDivElement>(null);
   const path = usePathname();
   const home = path === "/";
+  const [onLight, setOnLight] = useState(false);
+
+  // switch nav to ink when it sits over a light (gold) section
+  useEffect(() => {
+    const check = () => {
+      const el = document.elementsFromPoint(window.innerWidth / 2, 30).find((e) => e.closest("section"));
+      setOnLight(!!el?.closest("[data-nav='light']"));
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, [path]);
 
   useEffect(() => {
     const el = overlay.current;
@@ -48,10 +60,10 @@ export default function Nav() {
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-[60] flex items-center justify-between px-5 md:px-10 py-5 mix-blend-difference text-white">
+      <header className={`fixed top-0 inset-x-0 z-[60] flex items-center justify-between px-5 md:px-10 py-5 transition-colors duration-300 ${onLight && !open ? "text-ink" : "text-white"}`}>
         <Link href="/" className="font-serif text-2xl leading-none" data-cursor="Home">Charan R</Link>
         <div className="hidden md:flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest">
-          <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="size-1.5 rounded-full bg-gold animate-pulse" />
           <span>Available</span>
           <span className="opacity-40">·</span>
           <Clock />
@@ -64,8 +76,8 @@ export default function Nav() {
         >
           <span>{open ? "Close" : "Menu"}</span>
           <span className="relative w-6 h-2">
-            <span className={`absolute left-0 right-0 h-px bg-white transition-transform duration-500 ${open ? "top-1 rotate-45" : "top-0"}`} />
-            <span className={`absolute left-0 right-0 h-px bg-white transition-transform duration-500 ${open ? "top-1 -rotate-45" : "top-2"}`} />
+            <span className={`absolute left-0 right-0 h-px bg-current transition-transform duration-500 ${open ? "top-1 rotate-45" : "top-0"}`} />
+            <span className={`absolute left-0 right-0 h-px bg-current transition-transform duration-500 ${open ? "top-1 -rotate-45" : "top-2"}`} />
           </span>
         </button>
       </header>
@@ -73,7 +85,7 @@ export default function Nav() {
       <div
         id="site-menu"
         ref={overlay}
-        className="fixed inset-0 z-[55] bg-[#0b0b0b] text-white hidden flex-col justify-between px-5 md:px-10 pt-28 pb-8"
+        className="fixed inset-0 z-[55] bg-ink text-white hidden flex-col justify-between px-5 md:px-10 pt-28 pb-8"
         style={{ clipPath: "inset(0 0 100% 0)" }}
         aria-hidden={!open}
       >
@@ -87,7 +99,7 @@ export default function Nav() {
                   className="menu-item group flex w-full items-baseline gap-6 py-3 text-left font-serif text-[14vw] md:text-[8vw] leading-[0.95]"
                 >
                   <span className="font-mono text-xs text-white/40">0{i + 1}</span>
-                  <span className="transition-transform duration-500 group-hover:translate-x-4 group-hover:italic">{l.label}</span>
+                  <span className="transition-transform duration-500 group-hover:translate-x-4 group-hover:text-gold">{l.label}</span>
                 </button>
               ) : (
                 <Link
@@ -97,7 +109,7 @@ export default function Nav() {
                   className="menu-item group flex items-baseline gap-6 py-3 font-serif text-[14vw] md:text-[8vw] leading-[0.95]"
                 >
                   <span className="font-mono text-xs text-white/40">0{i + 1}</span>
-                  <span className="transition-transform duration-500 group-hover:translate-x-4 group-hover:italic">{l.label}</span>
+                  <span className="transition-transform duration-500 group-hover:translate-x-4 group-hover:text-gold">{l.label}</span>
                 </Link>
               )}
             </div>
