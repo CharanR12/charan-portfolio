@@ -26,7 +26,7 @@ export default function About() {
   }, []);
 
   return (
-    <section ref={root} id="about" data-stage="3" data-opacity="0" className="relative bg-[#ece8e1] text-[#111] px-5 md:px-10 py-32">
+    <section ref={root} id="about" data-stage="0" data-opacity="0" data-shift="1" className="relative bg-[#ece8e1] text-[#111] px-5 md:px-10 py-32">
       <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-black/50 mb-12">(05) — The person</p>
       <div className="grid md:grid-cols-12 gap-10 items-end">
         <div className="about-photo relative md:col-span-5 aspect-[4/5] overflow-hidden rounded-xl bg-[#d9d3c9]">

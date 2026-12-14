@@ -19,10 +19,10 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" data-stage="0" data-opacity="1" className="relative min-h-[100dvh] flex flex-col justify-between px-5 md:px-10 pt-32 pb-8">
+    <section id="contact" data-stage="0" data-opacity="1" data-shift="1" className="relative min-h-[100dvh] flex flex-col justify-between px-5 md:px-10 pt-32 pb-8">
       <div>
         <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/50 mb-8">(06) — Your turn</p>
-        <SplitReveal as="h2" className="font-serif text-white text-[17vw] md:text-[11vw] leading-[0.85] tracking-[-0.03em]">
+        <SplitReveal as="h2" className="font-serif text-white text-[17vw] md:text-[9vw] leading-[0.85] tracking-[-0.03em] md:max-w-[50vw]">
           Let&apos;s build <span className="italic">something.</span>
         </SplitReveal>
         <div className="mt-12 flex flex-wrap items-center gap-6">

@@ -43,6 +43,7 @@ export default function Hero() {
       id="top"
       data-stage="0"
       data-opacity="1"
+      data-shift="1"
       className="relative min-h-[100dvh] flex flex-col justify-end px-5 md:px-10 pb-10 pt-28 overflow-hidden"
     >
       <p className="hero-fade font-mono text-[11px] uppercase tracking-[0.25em] text-white/50 mb-4">

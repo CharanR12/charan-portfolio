@@ -24,7 +24,7 @@ export default function Impact() {
   }, []);
   if (!SHOW_IMPACT) return null;
   return (
-    <section ref={root} data-stage="3" data-opacity="0" className="bg-[#0b0b0b] px-5 md:px-10 py-32 border-t border-white/10">
+    <section ref={root} data-stage="0" data-opacity="0" data-shift="1" className="bg-[#0b0b0b] px-5 md:px-10 py-32 border-t border-white/10">
       <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/50 mb-12">(04) — In numbers</p>
       <div className="grid md:grid-cols-3 gap-12">
         {IMPACT.map((m) => (

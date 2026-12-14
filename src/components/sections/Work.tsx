@@ -45,7 +45,7 @@ export default function Work() {
   };
 
   return (
-    <section ref={root} id="work" data-stage="3" data-opacity="0" className="relative bg-[#0b0b0b]">
+    <section ref={root} id="work" data-stage="0" data-opacity="0" data-shift="1" className="relative bg-[#0b0b0b]">
       <div className="px-5 md:px-10 pt-32 pb-16 flex items-end justify-between">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/50 mb-4">(03) — Production</p>
