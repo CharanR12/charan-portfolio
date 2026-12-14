@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG } from "@/lib/constants";
+import SmoothScroll from "@/components/layout/SmoothScroll";
+import Cursor from "@/components/layout/Cursor";
+import Preloader from "@/components/layout/Preloader";
+import Nav from "@/components/layout/Nav";
+import SceneLoader from "@/components/layout/SceneLoader";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,7 +42,7 @@ export const metadata: Metadata = {
     description: SITE_CONFIG.description,
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.title,
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
@@ -59,9 +64,16 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased bg-black`}
+        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased bg-black text-white`}
       >
+        <a href="#main" className="skip-link">Skip to content</a>
+        <Preloader />
+        <SmoothScroll />
+        <SceneLoader />
+        <Nav />
         {children}
+        <Cursor />
+        <div className="grain" aria-hidden="true" />
       </body>
     </html>
   );
