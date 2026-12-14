@@ -3,10 +3,7 @@ import { Geist, Geist_Mono, Pixelify_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG } from "@/lib/constants";
 import SmoothScroll from "@/components/layout/SmoothScroll";
-import Cursor from "@/components/layout/Cursor";
-import Preloader from "@/components/layout/Preloader";
-import Nav from "@/components/layout/Nav";
-import SceneLoader from "@/components/layout/SceneLoader";
+import Dock from "@/components/layout/Dock";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -66,13 +63,9 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} ${pixel.variable} antialiased bg-ink text-white`}
       >
         <a href="#main" className="skip-link">Skip to content</a>
-        <Preloader />
         <SmoothScroll />
-        <SceneLoader />
-        <Nav />
         {children}
-        <Cursor />
-        <div className="grain" aria-hidden="true" />
+        <Dock />
       </body>
     </html>
   );

@@ -1,135 +1,130 @@
 // ─────────────────────────────────────────────────────────────
-// ALL SITE COPY LIVES HERE. Items marked PLACEHOLDER need real content.
+// ALL SITE COPY. Anything marked PLACEHOLDER needs your real content.
 // ─────────────────────────────────────────────────────────────
 
-export const POSITIONING = "Designer who ships."; // PLACEHOLDER — approve or replace
+export const INTRO = {
+  hello: "Hello, I am Charan.",
+  role: "The designer who also ships the code.",
+  tagline: "UI/UX designer & developer",
+  location: "India · IST",
+};
 
-export const HERO_SUB =
-  "I design product experiences in Figma and build them in React & Next.js — from first sketch to production.";
+// PLACEHOLDER — real numbers only. value=null renders "—".
+export const NUMBERS = {
+  hero: { value: null as number | null, suffix: "+", label: "Years designing products" },
+  card: { title: "Projects taken from Figma to production", value: null as number | null, suffix: "" },
+  odometer: { title: "Design-to-dev handoffs I didn't need", value: null as number | null, suffix: "%" },
+  small: [
+    { value: null as number | null, suffix: "+", label: "Screens designed" },
+    { value: null as number | null, suffix: "", label: "Live products" },
+  ],
+};
 
-// PLACEHOLDER — your three beliefs
-export const MANIFESTO = [
-  "Clarity over decoration.",
-  "Systems over screens.",
-  "Shipped over perfect.",
-];
-
-export const CAPABILITIES = [
-  {
-    key: "design",
-    index: "01",
-    title: "Design",
-    line: "Research, flows, interfaces and design systems.",
-    items: ["UI/UX", "Figma", "Design systems", "Prototyping", "User research"],
-  },
-  {
-    key: "build",
-    index: "02",
-    title: "Build",
-    line: "Production front-ends with real data and auth.",
-    items: ["React", "Next.js", "Node", "Supabase", "Clerk"],
-  },
-  {
-    key: "ops",
-    index: "03",
-    title: "Ops",
-    line: "Shipping, monitoring and keeping things running.",
-    items: ["Deploys", "CI/CD", "Performance", "Analytics", "Iteration"],
-  },
-] as const;
-
-export const TOOLS = [
-  "Figma", "React", "Next.js", "TypeScript", "Node", "Supabase", "Clerk",
-  "Tailwind", "GSAP", "Three.js", "Vercel", "Git",
-];
+export const PROCESS = {
+  label: "How I work",
+  title: "From blank page to production",
+  text: "One person across research, interface and code — so nothing gets lost in handoff.",
+  steps: [
+    {
+      n: ".01", title: "Discover", icon: "search",
+      text: "Understand the people, the problem and the constraints before drawing a single box.",
+      points: ["Stakeholder & user interviews", "Flows and journey maps", "Audit of what exists"],
+    },
+    {
+      n: ".02", title: "Design", icon: "pen",
+      text: "Interfaces and systems in Figma, prototyped and tested until the flow feels obvious.",
+      points: ["Wireframes to high fidelity", "Design systems & tokens", "Interactive prototypes"],
+    },
+    {
+      n: ".03", title: "Build", icon: "code",
+      text: "The same design, shipped as production front-end with real data and auth.",
+      points: ["React & Next.js", "Supabase & Clerk", "Accessible, responsive UI"],
+    },
+    {
+      n: ".04", title: "Ship", icon: "rocket",
+      text: "Deploy, measure and iterate — the work isn't done when the Figma file is.",
+      points: ["CI/CD & deploys", "Analytics & performance", "Iteration on real usage"],
+    },
+  ],
+};
 
 export interface Project {
   slug: string;
+  n: string;
   title: string;
   role: string;
   year: string;
-  outcome: string;
-  tags: string[];
-  color: string; // used for gradient placeholder art
+  summary: string;
+  tone: string; // placeholder cover colour
   problem: string;
-  process: { stage: "Wireframe" | "Design" | "Build"; text: string }[];
-  decisions: string[];
+  process: { stage: string; text: string }[];
   result: string;
 }
 
-// PLACEHOLDER — replace with real projects (3–4)
+// PLACEHOLDER — replace with real projects
 export const PROJECTS: Project[] = [
   {
-    slug: "project-one",
-    title: "Project One",
-    role: "Lead UI/UX · Front-end",
-    year: "2026",
-    outcome: "Outcome metric goes here",
-    tags: ["Enterprise", "Design system", "Next.js"],
-    color: "#e8b547",
+    slug: "project-one", n: ".01", title: "Project One", role: "Lead UI/UX · Front-end", year: "2026",
+    summary: "One line on what it is and the outcome.", tone: "#e8b547",
     problem: "Describe the problem, who had it, and why it mattered.",
     process: [
-      { stage: "Wireframe", text: "How you mapped the flows and structure." },
-      { stage: "Design", text: "Key visual and interaction decisions in Figma." },
-      { stage: "Build", text: "What you shipped and with which stack." },
+      { stage: "Discover", text: "What you learned." },
+      { stage: "Design", text: "Key design decisions." },
+      { stage: "Build", text: "What you shipped and how." },
     ],
-    decisions: ["Decision one and why.", "Decision two and why.", "Trade-off you made."],
     result: "Measured result — real numbers only.",
   },
   {
-    slug: "project-two",
-    title: "Project Two",
-    role: "Product Designer",
-    year: "2025",
-    outcome: "Outcome metric goes here",
-    tags: ["Mobile", "Research", "Prototype"],
-    color: "#c9822e",
+    slug: "project-two", n: ".02", title: "Project Two", role: "Product Designer", year: "2025",
+    summary: "One line on what it is and the outcome.", tone: "#c9822e",
     problem: "Describe the problem, who had it, and why it mattered.",
     process: [
-      { stage: "Wireframe", text: "How you mapped the flows and structure." },
-      { stage: "Design", text: "Key visual and interaction decisions in Figma." },
-      { stage: "Build", text: "What you shipped and with which stack." },
+      { stage: "Discover", text: "What you learned." },
+      { stage: "Design", text: "Key design decisions." },
+      { stage: "Build", text: "What you shipped and how." },
     ],
-    decisions: ["Decision one and why.", "Decision two and why.", "Trade-off you made."],
     result: "Measured result — real numbers only.",
   },
   {
-    slug: "project-three",
-    title: "Project Three",
-    role: "Designer & Developer",
-    year: "2025",
-    outcome: "Outcome metric goes here",
-    tags: ["SaaS", "Supabase", "Clerk"],
-    color: "#f5d78e",
+    slug: "project-three", n: ".03", title: "Project Three", role: "Designer & Developer", year: "2025",
+    summary: "One line on what it is and the outcome.", tone: "#f5d78e",
     problem: "Describe the problem, who had it, and why it mattered.",
     process: [
-      { stage: "Wireframe", text: "How you mapped the flows and structure." },
-      { stage: "Design", text: "Key visual and interaction decisions in Figma." },
-      { stage: "Build", text: "What you shipped and with which stack." },
+      { stage: "Discover", text: "What you learned." },
+      { stage: "Design", text: "Key design decisions." },
+      { stage: "Build", text: "What you shipped and how." },
     ],
-    decisions: ["Decision one and why.", "Decision two and why.", "Trade-off you made."],
     result: "Measured result — real numbers only.",
   },
-];
-
-// PLACEHOLDER — set SHOW_IMPACT=false if you don't have real numbers
-export const SHOW_IMPACT = true;
-export const IMPACT = [
-  { value: 0, suffix: "+", label: "Years designing" },
-  { value: 0, suffix: "", label: "Products shipped" },
-  { value: 0, suffix: "k", label: "Users reached" },
+  {
+    slug: "project-four", n: ".04", title: "Project Four", role: "UI/UX", year: "2024",
+    summary: "One line on what it is and the outcome.", tone: "#a8741f",
+    problem: "Describe the problem, who had it, and why it mattered.",
+    process: [
+      { stage: "Discover", text: "What you learned." },
+      { stage: "Design", text: "Key design decisions." },
+      { stage: "Build", text: "What you shipped and how." },
+    ],
+    result: "Measured result — real numbers only.",
+  },
 ];
 
 // PLACEHOLDER
 export const ABOUT = {
-  bio: "I'm Charan — a UI/UX designer who also writes the code. I work across design, development and ops, so ideas don't get lost between Figma and production.",
-  personal: "One personal detail outside work goes here.",
-  location: "India · Working worldwide",
+  statement: "Design that survives contact with code.",
+  bio: "I'm Charan — a UI/UX designer who works across design, development and ops. I design in Figma and build in React and Next.js, so what gets shipped is what was designed.",
+  facts: [
+    ["Based", "India · remote-friendly"],
+    ["Focus", "Product UI, design systems"],
+    ["Stack", "Figma · React · Next.js · Supabase"],
+    ["Outside work", "PLACEHOLDER"],
+  ] as [string, string][],
 };
 
 export const CONTACT = {
+  headline: ["Let's build", "something", "real."],
   email: "ragupathicharan@gmail.com",
-  resume: "#", // PLACEHOLDER — /resume.pdf
+  resume: "#", // PLACEHOLDER
   links: [
     { name: "LinkedIn", href: "https://www.linkedin.com/in/charan-ragupathi" },
     { name: "Instagram", href: "https://www.instagram.com/charannn.r/" },

@@ -1,21 +1,17 @@
 import Hero from "@/components/sections/Hero";
-import Manifesto from "@/components/sections/Manifesto";
-import Capabilities from "@/components/sections/Capabilities";
-import Marquee from "@/components/sections/Marquee";
+import Numbers from "@/components/sections/Numbers";
+import Process from "@/components/sections/Process";
 import Work from "@/components/sections/Work";
-import Impact from "@/components/sections/Impact";
 import About from "@/components/sections/About";
 import Contact from "@/components/sections/Contact";
 
 export default function Home() {
   return (
-    <main id="main" className="relative z-10">
+    <main id="main">
       <Hero />
-      <Manifesto />
-      <Capabilities />
-      <Marquee />
+      <Numbers />
+      <Process />
       <Work />
-      <Impact />
       <About />
       <Contact />
     </main>
